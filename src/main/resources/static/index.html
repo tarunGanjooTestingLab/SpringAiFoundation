@@ -55,6 +55,7 @@
 </div>
 
 <script>
+    const chatId = crypto.randomUUID();
     function sendMessage() {
         const inputField = document.getElementById("message-input");
         const chatBox = document.getElementById("chat-box");
@@ -68,7 +69,7 @@
 
         // 2. Initialize the connection to your Spring Boot Controller
         const encodedMessage = encodeURIComponent(userMessage);
-        const eventSource = new EventSource(`/app/chat?q=${encodedMessage}`);
+        const eventSource = new EventSource(`/app/chat?q=${encodedMessage}&chatId=${chatId}`);
 
         // 3. Listen for incoming chunks (tokens)
         eventSource.onmessage = function(event) {
